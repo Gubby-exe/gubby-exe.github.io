@@ -1,12 +1,17 @@
 
+/* GLOBAL FONT */
 * {
     box-sizing: border-box;
     font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 *::before,
 *::after {
     font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+    font-weight: 700;
 }
 
 html {
@@ -18,8 +23,10 @@ body {
     background: #111;
     color: white;
     font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+    font-weight: 700;
 }
 
+/* HEADER */
 .site-header {
     width: 100%;
     background: #191919;
@@ -36,6 +43,7 @@ body {
 .site-header h1 {
     margin: 0;
     font-size: clamp(40px, 7vw, 75px);
+    font-weight: 700;
     letter-spacing: 3px;
     transform: rotate(-1deg);
     text-shadow: 3px 3px #333;
@@ -44,15 +52,18 @@ body {
 .site-header p {
     margin: 10px 0 0;
     color: #aaa;
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.6;
 }
 
+/* MAIN */
 main {
     width: min(1050px, 100%);
     margin: auto;
     padding: 55px 25px;
 }
 
+/* CATEGORIES */
 .category {
     margin-bottom: 80px;
 }
@@ -61,16 +72,19 @@ main {
     margin: 0 0 35px;
     padding-bottom: 10px;
     font-size: clamp(28px, 5vw, 45px);
+    font-weight: 700;
     border-bottom: 2px solid white;
     transform: rotate(-0.5deg);
 }
 
+/* PROJECT LIST */
 .items {
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
+/* PROJECT CARD */
 .item {
     min-height: 140px;
     display: flex;
@@ -89,6 +103,7 @@ main {
     background: #202020;
 }
 
+/* ICON */
 .item-icon {
     width: 100px;
     height: 100px;
@@ -108,27 +123,40 @@ main {
     object-fit: cover;
 }
 
+/* PROJECT DESCRIPTION */
 .item-info {
     flex: 1;
 }
 
 .item-info h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 .item-info p {
     margin: 0;
     color: #bbb;
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.65;
 }
 
+.item-info code {
+    font-family: "Comic Sans MS", cursive !important;
+    font-weight: 700;
+    color: #eee;
+}
+
+/* DOWNLOAD BUTTON */
 .download {
     padding: 8px 15px;
     background: #e52b2b;
     color: white;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: 700;
     border-radius: 10px;
     border: 2px solid #ff6b6b;
     box-shadow: 2px 2px #711;
@@ -141,10 +169,11 @@ main {
 }
 
 .download:active {
-    transform: scale(0.95);
+    transform: scale(.95);
     box-shadow: 1px 1px #711;
 }
 
+/* GITHUB SECTION */
 .github-section {
     display: flex;
     justify-content: center;
@@ -159,7 +188,8 @@ main {
     background: #e52b2b;
     color: white;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 17px;
+    font-weight: 700;
     border-radius: 10px;
     border: 2px solid #ff6b6b;
     box-shadow: 2px 2px #711;
@@ -173,10 +203,11 @@ main {
 }
 
 .github-button:active {
-    transform: scale(0.95);
+    transform: scale(.95);
     box-shadow: 1px 1px #711;
 }
 
+/* EMPTY SECTION */
 .empty {
     padding: 35px;
     text-align: center;
@@ -191,13 +222,17 @@ main {
     font-size: 35px;
 }
 
+/* FOOTER */
 footer {
     padding: 35px 20px;
     text-align: center;
     color: #555;
     border-top: 1px solid #292929;
+    font-size: 16px;
+    font-weight: 700;
 }
 
+/* MOBILE */
 @media (max-width: 650px) {
     main {
         padding: 35px 15px;
@@ -223,3 +258,4 @@ footer {
         margin-top: 10px;
     }
 }
+
