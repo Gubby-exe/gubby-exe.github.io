@@ -1,261 +1,176 @@
 
-/* GLOBAL FONT */
-* {
-    box-sizing: border-box;
-    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
-    font-weight: 700;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-*::before,
-*::after {
-    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
-    font-weight: 700;
-}
+    <title>Gubby's stuff</title>
 
-html {
-    scroll-behavior: smooth;
-}
+    <meta name="description" content="Gubby's stuff — мои программы, моды, эксперименты и другие проекты.">
 
-body {
-    margin: 0;
-    background: #111;
-    color: white;
-    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
-    font-weight: 700;
-}
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gubby's stuff">
+    <meta property="og:description" content="Мои программы, Minecraft-моды и другие проекты.">
+    <meta property="og:image" content="https://gubby-exe.github.io/images/gubby.ico">
+    <meta property="og:image:alt" content="Gubby">
+    <meta property="og:url" content="https://gubby-exe.github.io/">
+    <meta property="og:site_name" content="Gubby's stuff">
 
-/* HEADER */
-.site-header {
-    width: 100%;
-    background: #191919;
-    border-bottom: 2px solid white;
-    padding: 45px 20px;
-    text-align: center;
-}
+    <!-- Favicon -->
+    <link rel="icon" href="images/gubby.ico" type="image/x-icon">
 
-.header-content {
-    max-width: 1000px;
-    margin: auto;
-}
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
 
-.site-header h1 {
-    margin: 0;
-    font-size: clamp(40px, 7vw, 75px);
-    font-weight: 700;
-    letter-spacing: 3px;
-    transform: rotate(-1deg);
-    text-shadow: 3px 3px #333;
-}
+<body>
 
-.site-header p {
-    margin: 10px 0 0;
-    color: #aaa;
-    font-size: 17px;
-    line-height: 1.6;
-}
+<header class="site-header">
+    <div class="header-content">
+        <h1>GUBBY'S STUFF</h1>
+        <p>место, куда я скидываю всякие свои штуки</p>
+    </div>
+</header>
 
-/* MAIN */
-main {
-    width: min(1050px, 100%);
-    margin: auto;
-    padding: 55px 25px;
-}
+<main>
 
-/* CATEGORIES */
-.category {
-    margin-bottom: 80px;
-}
+    <section class="category">
+        <h2>МОИ РАБОТЫ</h2>
 
-.category h2 {
-    margin: 0 0 35px;
-    padding-bottom: 10px;
-    font-size: clamp(28px, 5vw, 45px);
-    font-weight: 700;
-    border-bottom: 2px solid white;
-    transform: rotate(-0.5deg);
-}
+        <div class="items">
 
-/* PROJECT LIST */
-.items {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
+            <!-- BAKE -->
+            <article class="item">
+                <div class="item-icon">
+                    <img src="images/BAKE иконка.png" alt="BAKE">
+                </div>
 
-/* PROJECT CARD */
-.item {
-    min-height: 140px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 20px 25px;
-    background: #191919;
-    border: 2px solid #aaa;
-    border-radius: 25px;
-    transition: .25s;
-}
+                <div class="item-info">
+                    <h3>BAKE</h3>
+                    <p>Мой автокликер, который явно лучше чем OP Autoclicker (проверьте сами)</p>
+                </div>
 
-.item:hover {
-    transform: translateY(-5px);
-    border-color: white;
-    background: #202020;
-}
+                <a class="download"
+                   href="https://drive.google.com/file/d/14LkgSkHbOvG9d-Cpftw5fPwo0Q407CX_/view"
+                   target="_blank">
+                    Скачать
+                </a>
+            </article>
 
-/* ICON */
-.item-icon {
-    width: 100px;
-    height: 100px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #080808;
-    border: 2px solid white;
-    border-radius: 50%;
-}
+            <!-- TimberFall -->
+            <article class="item">
+                <div class="item-icon">
+                    <img src="images/timberfall ico.png" alt="TimberFall">
+                </div>
 
-.item-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+                <div class="item-info">
+                    <h3>TimberFall</h3>
+                    <p>
+                        Мод на чары лесника. Есть одиночная версия (+LAN)
+                        и серверная версия, для которой клиентам не требуется
+                        установка мода. Подробнее:
+                        <code>/timberfall help</code> в игре.
+                        Minecraft 1.21.11 — Java 21;
+                        Minecraft 26.3 — Java 25.
+                    </p>
+                </div>
 
-/* PROJECT DESCRIPTION */
-.item-info {
-    flex: 1;
-}
+                <a class="download"
+                   href="https://drive.google.com/file/d/17mkhtkBin7LevA5m70zTNMHcU-ugBZAd/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Скачать
+                </a>
+            </article>
 
-.item-info h3 {
-    margin: 0 0 10px;
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1.3;
-}
+            <!-- Gu66yWallp4p3r -->
+            <article class="item">
+                <div class="item-icon">
+                    <img src="images/gubby_animated_wallpaper_icon.png" alt="Gu66yWallp4p3r">
+                </div>
 
-.item-info p {
-    margin: 0;
-    color: #bbb;
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.65;
-}
+                <div class="item-info">
+                    <h3>Gu66yWallp4p3r</h3>
+                    <p>
+                        Программа для установки видео в качестве обоев
+                        рабочего стола. Поддерживает Windows 10 и 11,
+                        русский и английский языки, видео до 2 ГБ
+                        и встроенное офлайн-сжатие до 480p для слабых ПК.
+                        Подробнее о работе программы — в README.md.
+                    </p>
+                </div>
 
-.item-info code {
-    font-family: "Comic Sans MS", cursive !important;
-    font-weight: 700;
-    color: #eee;
-}
+                <a class="download"
+                   href="https://drive.google.com/file/d/1cMr_nuSARZK84NSk-Klv1asWY66PYCrF/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Скачать
+                </a>
+            </article>
 
-/* DOWNLOAD BUTTON */
-.download {
-    padding: 8px 15px;
-    background: #e52b2b;
-    color: white;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 2px solid #ff6b6b;
-    box-shadow: 2px 2px #711;
-    transition: .2s;
-}
+        </div>
+    </section>
 
-.download:hover {
-    background: #ff3b3b;
-    transform: scale(1.08);
-}
+    <!-- Незаконченные проекты -->
+    <section class="category">
+        <h2>МОИ НЕДОДЕЛКИ</h2>
 
-.download:active {
-    transform: scale(.95);
-    box-shadow: 1px 1px #711;
-}
+        <div class="items">
 
-/* GITHUB SECTION */
-.github-section {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: -35px;
-    margin-bottom: 80px;
-}
+            <article class="item">
+                <div class="item-icon">
+                    <img src="images/SaW.png" alt="SaW">
+                </div>
 
-.github-button {
-    padding: 8px 15px;
-    background: #e52b2b;
-    color: white;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 2px solid #ff6b6b;
-    box-shadow: 2px 2px #711;
-    transition: .2s;
-}
+                <div class="item-info">
+                    <h3>SaW - Spin A Wheel</h3>
+                    <p>
+                        Ужасное колесо фортуны, которое еще и баганное,
+                        мб доделаю если настроение будет
+                    </p>
+                </div>
 
-.github-button:hover {
-    background: #ff3b3b;
-    transform: scale(1.08);
-    box-shadow: 3px 3px #711;
-}
+                <a class="download"
+                   href="https://drive.google.com/file/d/1RN6L2MQmgN8FhjGj1EHwPBkYbjv8oY6K/view?usp=sharing"
+                   target="_blank">
+                    Скачать
+                </a>
+            </article>
 
-.github-button:active {
-    transform: scale(.95);
-    box-shadow: 1px 1px #711;
-}
+        </div>
+    </section>
 
-/* EMPTY SECTION */
-.empty {
-    padding: 35px;
-    text-align: center;
-    border: 2px dashed #555;
-    border-radius: 20px;
-    color: #888;
-}
+    <!-- Ссылки -->
+    <section class="github-section">
 
-.empty span {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 35px;
-}
+        <a class="github-button"
+           href="https://github.com/Gubby-exe/gubby-exe.github.io"
+           target="_blank">
+            Перейти на Github-репозиторий
+        </a>
 
-/* FOOTER */
-footer {
-    padding: 35px 20px;
-    text-align: center;
-    color: #555;
-    border-top: 1px solid #292929;
-    font-size: 16px;
-    font-weight: 700;
-}
+        <a class="github-button"
+           href="https://kusyadev.github.io"
+           target="_blank">
+            Сайт друга
+        </a>
 
-/* MOBILE */
-@media (max-width: 650px) {
-    main {
-        padding: 35px 15px;
-    }
+    </section>
 
-    .item {
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-    }
+</main>
 
-    .item-info {
-        flex-basis: 100%;
-    }
+<footer>
+    made by Gubby
+</footer>
 
-    .item-icon {
-        width: 90px;
-        height: 90px;
-    }
+<!-- Звук -->
+<audio id="gubbyClick">
+    <source src="meme/is that a gubby.mp3" type="audio/mpeg">
+</audio>
 
-    .download,
-    .github-button {
-        margin-top: 10px;
-    }
-}
+<script src="script.js"></script>
 
+</body>
+</html>
