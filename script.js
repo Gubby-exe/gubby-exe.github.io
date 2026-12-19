@@ -1,4 +1,4 @@
-
+// Finale
 const gubbyBackground = document.createElement("div");
 gubbyBackground.className = "gubby-bg";
 document.body.prepend(gubbyBackground);
