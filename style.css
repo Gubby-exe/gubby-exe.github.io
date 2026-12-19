@@ -1,3 +1,4 @@
+
 /* GLOBAL FONT */
 * {
     box-sizing: border-box;
@@ -17,13 +18,35 @@ html {
     scroll-behavior: smooth;
 }
 
-/* BASE */
 body {
     margin: 0;
     background: #080e0b;
     color: #e8f5ec;
     font-family: "Comic Sans MS", "Comic Sans", cursive !important;
     font-weight: 700;
+}
+
+/* RANDOM GUBBY BACKGROUND */
+.gubby-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gubby-bg img {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    opacity: 0.18;
+    transform: translate(-50%, -50%) rotate(var(--rotation));
+}
+
+body > :not(.gubby-bg) {
+    position: relative;
+    z-index: 1;
 }
 
 /* HEADER */
@@ -63,7 +86,6 @@ main {
     padding: 55px 25px;
 }
 
-/* CATEGORIES */
 .category {
     margin-bottom: 80px;
 }
@@ -77,14 +99,13 @@ main {
     transform: rotate(-0.5deg);
 }
 
-/* PROJECT LIST */
 .items {
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-/* PROJECT CARD */
+/* PROJECT CARDS */
 .item {
     min-height: 140px;
     display: flex;
@@ -94,7 +115,7 @@ main {
     background: #101b14;
     border: 2px solid #315b3d;
     border-radius: 25px;
-    transition: .25s;
+    transition: 0.25s;
 }
 
 .item:hover {
@@ -103,7 +124,6 @@ main {
     background: #16271b;
 }
 
-/* ICON */
 .item-icon {
     width: 100px;
     height: 100px;
@@ -123,7 +143,6 @@ main {
     object-fit: cover;
 }
 
-/* PROJECT DESCRIPTION */
 .item-info {
     flex: 1;
 }
@@ -150,7 +169,7 @@ main {
     color: #a5e6b5;
 }
 
-/* DOWNLOAD BUTTON */
+/* DOWNLOAD BUTTONS */
 .download {
     padding: 8px 15px;
     background: #245c35;
@@ -161,7 +180,7 @@ main {
     border-radius: 10px;
     border: 2px solid #4d9661;
     box-shadow: 2px 2px #07150b;
-    transition: .2s;
+    transition: 0.2s;
 }
 
 .download:hover {
@@ -171,7 +190,7 @@ main {
 }
 
 .download:active {
-    transform: scale(.95);
+    transform: scale(0.95);
     box-shadow: 1px 1px #07150b;
 }
 
@@ -195,7 +214,7 @@ main {
     border-radius: 10px;
     border: 2px solid #4d9661;
     box-shadow: 2px 2px #07150b;
-    transition: .2s;
+    transition: 0.2s;
 }
 
 .github-button:hover {
@@ -206,7 +225,7 @@ main {
 }
 
 .github-button:active {
-    transform: scale(.95);
+    transform: scale(0.95);
     box-shadow: 1px 1px #07150b;
 }
 
