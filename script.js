@@ -1,11 +1,11 @@
 
-// RANDOM GUBBY BACKGROUND
 const gubbyBackground = document.createElement("div");
 gubbyBackground.className = "gubby-bg";
 document.body.prepend(gubbyBackground);
 
 const GUBBY_COUNT = 24;
-const FALL_DURATION = 750;
+const FALL_DURATION = 450;
+const CONTENT_FALL_DURATION = 700;
 const MIN_DISTANCE = 100;
 
 const positions = [];
@@ -34,38 +34,50 @@ function getRandomPosition() {
     return null;
 }
 
-// Случайный порядок падения
+// Случайный порядок
 const order = Array.from(
     { length: GUBBY_COUNT },
     (_, i) => i
 ).sort(() => Math.random() - 0.5);
 
 let latestDelay = 0;
+let index = 0;
+let wave = 0;
 
-order.forEach((_, index) => {
-    const position = getRandomPosition();
+while (index < order.length) {
+    const waveSize = Math.random() < 0.5 ? 2 : 3;
 
-    if (!position) return;
+    for (let j = 0; j < waveSize && index < order.length; j++) {
+        const position = getRandomPosition();
 
-    const gubby = document.createElement("img");
-    gubby.src = "images/gubby.ico";
+        if (!position) {
+            index++;
+            continue;
+        }
 
-    const rotation = Math.random() * 180 - 90;
+        const gubby = document.createElement("img");
+        gubby.src = "images/gubby.ico";
 
-    // Индивидуальное падение с интервалом
-    const delay = index * 350 + Math.random() * 100;
+        const rotation = Math.random() * 180 - 90;
 
-    latestDelay = Math.max(latestDelay, delay);
+        const delay = wave * 500 + Math.random() * 80;
 
-    gubby.style.left = `${position.x}%`;
-    gubby.style.top = `${position.y}%`;
-    gubby.style.setProperty("--rotation", `${rotation}deg`);
-    gubby.style.animationDelay = `${delay}ms`;
+        latestDelay = Math.max(latestDelay, delay);
 
-    gubbyBackground.appendChild(gubby);
-});
+        gubby.style.left = `${position.x}%`;
+        gubby.style.top = `${position.y}%`;
+        gubby.style.setProperty("--rotation", `${rotation}deg`);
+        gubby.style.animationDelay = `${delay}ms`;
 
-// Контент падает после последнего габби
+        gubbyBackground.appendChild(gubby);
+
+        index++;
+    }
+
+    wave++;
+}
+
+// Контент появляется после последней волны
 document.documentElement.style.setProperty(
     "--content-delay",
     `${latestDelay + FALL_DURATION}ms`
