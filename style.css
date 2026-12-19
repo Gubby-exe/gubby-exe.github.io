@@ -1,4 +1,4 @@
-=
+
 /* GLOBAL FONT */
 * {
     box-sizing: border-box;
@@ -42,7 +42,7 @@ body {
     object-fit: contain;
     opacity: 0;
     transform: translate(-50%, -110vh) rotate(0deg);
-    animation: gubby-fall 0.75s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
+    animation: gubby-fall 0.45s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
 }
 
 @keyframes gubby-fall {
@@ -105,7 +105,7 @@ footer {
     z-index: 5;
     opacity: 0;
     transform: translateY(-100vh);
-    animation: content-fall 1s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
+    animation: content-fall 0.7s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
     animation-delay: var(--content-delay, 3s);
 }
 
