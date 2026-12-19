@@ -1,16 +1,4 @@
 
-const gubbySound = new Audio("meme/gubby2.mp3");
-
-gubbySound.volume = 1;
-
-document.addEventListener("click", () => {
-    gubbySound.currentTime = 0;
-
-    gubbySound.play().catch(error => {
-        console.log("Не удалось включить звук:", error);
-    });
-});
-
 // RANDOM GUBBY BACKGROUND
 const gubbyBackground = document.createElement("div");
 gubbyBackground.className = "gubby-bg";
@@ -18,16 +6,12 @@ document.body.prepend(gubbyBackground);
 
 const GUBBY_COUNT = 24;
 const FALL_DURATION = 750;
-
-const MIN_DISTANCE = Math.hypot(
-    window.innerWidth,
-    window.innerHeight
-) * 0.03;
+const MIN_DISTANCE = 100;
 
 const positions = [];
 
 function getRandomPosition() {
-    for (let attempt = 0; attempt < 1000; attempt++) {
+    for (let attempt = 0; attempt < 2000; attempt++) {
         const x = Math.random() * 90 + 5;
         const y = Math.random() * 85 + 5;
 
@@ -35,7 +19,10 @@ function getRandomPosition() {
         const py = window.innerHeight * y / 100;
 
         const farEnough = positions.every(position =>
-            Math.hypot(px - position.x, py - position.y) >= MIN_DISTANCE
+            Math.hypot(
+                px - position.x,
+                py - position.y
+            ) >= MIN_DISTANCE
         );
 
         if (farEnough) {
@@ -57,6 +44,7 @@ let latestDelay = 0;
 
 order.forEach((_, index) => {
     const position = getRandomPosition();
+
     if (!position) return;
 
     const gubby = document.createElement("img");
@@ -64,7 +52,7 @@ order.forEach((_, index) => {
 
     const rotation = Math.random() * 180 - 90;
 
-    // Индивидуальная задержка для каждого габби
+    // Индивидуальное падение с интервалом
     const delay = index * 350 + Math.random() * 100;
 
     latestDelay = Math.max(latestDelay, delay);
@@ -77,7 +65,7 @@ order.forEach((_, index) => {
     gubbyBackground.appendChild(gubby);
 });
 
-// Контент появляется после последнего падения
+// Контент падает после последнего габби
 document.documentElement.style.setProperty(
     "--content-delay",
     `${latestDelay + FALL_DURATION}ms`
